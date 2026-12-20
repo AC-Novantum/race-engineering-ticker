@@ -38,6 +38,15 @@ Nothing here. The event must be on the site with its session times (the site's s
 repo needs its event record (`events/<slug>.json`, same slug as the site). To check: `python3 tick.py --status`.
 The night-before test is in `scheduled-tasks/README.md`. Tests: `python3 test_tick.py` (no network).
 
+**Before the first event of a season: turn the phone alerts back on.** They were paused for the off season on 16 Dec
+2026 (Andrew: "the ntfy alerts are kind of annoying, can we turn them off for now during off season"):
+1. Runner pushes: in AC-Novantum/race-engineering-runner set `"paused": false` in `deploy/phone_alerts.json`, merge to
+   main, update each recorder (`deploy\UPDATE_RECORDER.bat`). They also come back by themselves on the configured
+   event's days and once a session has run, but turn them on before the night-before test.
+2. Site pushes: the Visor Up site's own ntfy alerts (NTFY_URL) are switched by the site's owner; ask in VU-RE shared
+   JOBS.md if they were paused.
+3. The ntfy app on the phone: unmute the topic if it was muted there.
+
 GitHub turns schedules off in a public repo after 60 days without a commit: the watchdog checks the workflow is
 still active and says so.
 
